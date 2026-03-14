@@ -1,0 +1,19 @@
+<div class="banner"><img src="img/banner1.PNG" alt="Banner" class="banner-img" /></div>
+
+<div class="produtos-container">
+  <div class="grid-produtos">
+    @for (produto of produtos; track produto.nome) {
+      <mat-card class="produto-card">
+        <img mat-card-image [src]="produto.imagem" [alt]="produto.nome" />
+        <mat-card-content>
+          <h3>{{ produto.nome }}</h3>
+          <p>{{ produto.descricao }}</p>
+          <p class="preco">{{ produto.preco | currency: 'BRL' }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary">Comprar</button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+</div>
